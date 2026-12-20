@@ -16,7 +16,29 @@ bertujuan menyelesaikan \textit{Problem} tersebut.
 Permasalahan yang dihadapi adalah belum tersedianya sistem otomatis yang dapat membedakan tulisan orisinal mahasiswa dengan teks yang dihasilkan oleh Large Language Model (LLM) pada tugas essay bahasa Inggris di PENS. Saat ini dosen hanya dapat mengandalkan penilaian manual, yang tidak efisien dan rentan terhadap subjektivitas, mengingat model generatif seperti ChatGPT dan Gemini mampu menghasilkan teks yang koheren dan gramatikal sehingga sulit dibedakan secara kasat mata. Detektor AI komersial yang tersedia seperti GPTZero bersifat black-box dan tidak dapat menjelaskan dasar keputusannya, sehingga sulit dipertanggungjawabkan secara akademik. Kondisi ini diperparah oleh kecenderungan detektor komersial menghasilkan false positive pada penulis non-native English seperti mahasiswa Indonesia, yang pola penulisannya berbeda dari penulis asli bahasa Inggris. Ketiadaan sistem deteksi yang transparan, akurat, dan dikalibrasi pada konteks spesifik mahasiswa PENS menyebabkan pengawasan integritas akademik pada tugas essay menjadi tidak terukur dan berpotensi tidak adil bagi mahasiswa yang menulis secara orisinal.
 
 \section{TEORI PENUNJANG}
-
+1. Introduction
+Exercise is an important part of a healthy lifestyle. Today, people can choose between
+traditional exercise and digital fitness training. Both methods help people stay healthy and
+improve their physical fitness, but they have some differences.
+2. Traditional Exercise
+Traditional exercise includes activities such as running, cycling, swimming, and going to the
+gym. People usually do these activities outdoors or in sports facilities. One advantage of
+traditional exercise is that people can enjoy fresh air and interact with others. However, it
+may require more time, special equipment, or a place to exercise.
+3. Digital Fitness Training
+On the other hand, digital fitness training uses technology, such as mobile applications,
+online videos, and smartwatches, to guide people during exercise. It allows users to work out
+at home or anywhere they want. Digital training is also flexible because people can choose
+their own time and follow different workout programs. However, it requires devices and an
+internet connection. Some people may also find it difficult to stay motivated without a trainer.
+4. Similarities and Differences
+Despite their differences, both methods have the same goal: improving physical health and
+maintaining a healthy lifestyle. They can also help reduce stress and increase energy.
+5. Conclusion
+In conclusion, traditional exercise and digital fitness training both have advantages and
+disadvantages. Traditional exercise offers more direct social interaction, while digital training
+provides greater flexibility and convenience. The best choice depends on each person's needs
+and lifestyle.
 \subsection{AI Generrated Text}
 
 AI-generated text adalah teks yang dihasilkan secara otomatis oleh model kecerdasan buatan, khususnya Large Language Model (LLM), tanpa keterlibatan langsung manusia dalam penulisannya. Model-model seperti ChatGPT, Gemini, dan LLaMA mampu menghasilkan teks yang koheren, gramatikal, dan kontekstual berdasarkan instruksi (prompt) yang diberikan pengguna \cite{Farrell2026}. Kemampuan ini mendorong penggunaan LLM secara luas, termasuk dalam penulisan tugas akademik, yang menimbulkan tantangan baru dalam verifikasi orisinalitas karya tulis mahasiswa
@@ -24,6 +46,16 @@ AI-generated text adalah teks yang dihasilkan secara otomatis oleh model kecerda
 \subsection{Stilometri}
 
 Stilometri adalah analisis statistik terhadap gaya penulisan seseorang menggunakan fitur linguistik yang terukur secara kuantitatif. Bidang ini digunakan secara luas dalam atribusi kepengarangan, deteksi plagiarisme, dan kini deteksi teks buatan AI. Asumsi dasarnya adalah bahwa setiap penulis memiliki "sidik jari linguistik" yang dapat diukur melalui distribusi fitur-fitur seperti pilihan kata, struktur kalimat, dan frekuensi kelas kata. \cite{Jaashan2025}, \cite{Tschuggnall2015}, \cite{Of2026}
+
+\subsection{Pustaka Pemrosesan Bahasa Alami}
+
+Ekstraksi fitur pada sistem ini dibantu oleh tiga pustaka Python, yaitu NLTK, spaCy, dan textstat.
+
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item NLTK (\textit{Natural Language Toolkit}) adalah pustaka untuk mengolah teks bahasa alami. Pada sistem ini NLTK dipakai untuk memecah teks menjadi kata dan kalimat, memberi label jenis kata (\textit{POS tagging}), serta menyediakan daftar kata umum (\textit{stopwords}) \cite{SphinxandNLTKTheme2025}.
+  \item spaCy adalah pustaka pemrosesan bahasa yang dapat menganalisis hubungan antar kata dalam kalimat (\textit{dependency parsing}), misalnya kata sifat yang menerangkan kata benda atau kata benda yang menjadi objek dari kata kerja \cite{HonnibalMatthew;Montani2016} .
+  \item textstat adalah pustaka untuk menghitung tingkat keterbacaan teks. Pada sistem ini textstat dipakai untuk menghitung skor \textit{Flesch Reading Ease}, \textit{Gunning Fog}, dan jumlah kata sulit  \cite{BansalShivam;Aggarwal2026}.
+\end{enumerate}
 
 \subsection{Lapisan Fonologis}
 
@@ -36,7 +68,7 @@ Voiced consonant ratio mengukur proporsi konsonan bersuara terhadap total karakt
 \begin{equation}
 \label{eq:1}
 \begin{split}
-\text{Voiced\_Ratio}=\frac{\left|\left\{c\in H\mid c\in \text{VOICED}\right\}\right|}{\left|huruf\right|}
+\text{Voiced\_Ratio}=\frac{\left|\left\{c\in H\mid c\in \text{VOICED}\right\}\right|}{\left|H\right|}
 \end{split}
 \end{equation}
 
@@ -46,16 +78,17 @@ Voiceless consonant ratio mengukur proporsi konsonan tak bersuara terhadap total
 \begin{equation}
 \label{eq:2}
 \begin{split}
-\text{Voiceless\_Ratio}=\frac{\left|\left\{c\in H\mid c\in VOICELESS\right\}\right|}{\left|huruf\right|}
+\text{Voiceless\_Ratio}=\frac{\left|\left\{c\in H\mid c\in \text{VOICELESS}\right\}\right|}{\left|H\right|}
 \end{split}
 \end{equation}
 
 \item Vowel Ratio
-Vowel ratio mengukur proporsi huruf vokal terhadap total karakter alfabet. Dalam implementasi ini, fitur ini digunakan sebagai proksi untuk average primary stress ratio yang disebut pada jurnal \cite{Farrell2026} Keduanya tidak identik.
+
+Vowel ratio mengukur proporsi huruf vokal terhadap total karakter alfabet. Dalam implementasi ini, fitur ini digunakan sebagai proksi untuk average primary stress ratio yang disebut pada jurnal \cite{Farrell2026}. Keduanya tidak identik.
 \begin{equation}
 \label{eq:3}
 \begin{split}
-\text{Vowel\_Ratio}=\frac{\left|\left\{c\in H\mid c\in VOWELS\right\}\right|}{\left|huruf\right|}
+\text{Vowel\_Ratio}=\frac{\left|\left\{c\in H\mid c\in \text{VOWELS}\right\}\right|}{\left|H\right|}
 \end{split}
 \end{equation}
 
@@ -82,17 +115,17 @@ Part-of-Speech (POS) tagging adalah proses pelabelan setiap kata dalam teks deng
   \begin{equation}
   \label{eq:5}
   \begin{split}
-\text{prounoun\_ratio}=\frac{\text{count}\left(PRP+PRP\$+WP\right)}{N}
+\text{pronoun\_ratio}=\frac{\text{count}\left(\text{PRP}+\text{PRP\$}+\text{WP}\right)}{N}
   \end{split}
   \end{equation}
 
   \item Verb Ratio
   
-    Rasio kata kerja digunakan sebagai fitur morfologis dalam deteksi teks AI \cite{Jaashan2025}\cite{Irsyad2026}. Implementasi menggunakan t.startswith('VB') yang mencakup enam tag: VB (Verb, base form), VBD (Verb, past tense), VBG (Verb, gerund), VBN (Verb, past participle), VBP (Verb, non-3rd person singular present), dan VBZ (Verb, 3rd person singular present).
-    \begin{equation}
+  Rasio kata kerja digunakan sebagai fitur morfologis dalam deteksi teks AI \cite{Jaashan2025}\cite{Irsyad2026}. Implementasi menggunakan t.startswith('VB') yang mencakup enam tag: VB (Verb, base form), VBD (Verb, past tense), VBG (Verb, gerund), VBN (Verb, past participle), VBP (Verb, non-3rd person singular present), dan VBZ (Verb, 3rd person singular present).
+  \begin{equation}
   \label{eq:6}
   \begin{split}
-\text{prounoun\_ratio}=\frac{\text{count}\left(PRP+PRP\$+WP\right)}{N}
+\text{verb\_ratio}=\frac{\text{count}\left(\text{VB}+\text{VBD}+\text{VBG}+\text{VBN}+\text{VBP}+\text{VBZ}\right)}{N}
   \end{split}
   \end{equation}
 
@@ -102,7 +135,7 @@ Part-of-Speech (POS) tagging adalah proses pelabelan setiap kata dalam teks deng
   \begin{equation}
   \label{eq:7}
   \begin{split}
-\text{aux\_ratio}=\frac{\text{count}\left(MD\right)}{N}\text{aux\_ratio}=\frac{\text{count}\left(MD\right)}{N}
+\text{aux\_ratio}=\frac{\text{count}\left(\text{MD}\right)}{N}
   \end{split}
   \end{equation}
 
@@ -112,7 +145,7 @@ Part-of-Speech (POS) tagging adalah proses pelabelan setiap kata dalam teks deng
   \begin{equation}
   \label{eq:8}
   \begin{split}
-\text{prep\_ratio}=\frac{\text{count}\left(IN\right)}{N}
+\text{prep\_ratio}=\frac{\text{count}\left(\text{IN}\right)}{N}
   \end{split}
   \end{equation}
 
@@ -122,7 +155,7 @@ Part-of-Speech (POS) tagging adalah proses pelabelan setiap kata dalam teks deng
   \begin{equation}
   \label{eq:9}
   \begin{split}
-\text{conj\_ratio}=\frac{\text{count}\left(CC\right)}{N}
+\text{conj\_ratio}=\frac{\text{count}\left(\text{CC}\right)}{N}
   \end{split}
   \end{equation}
 
@@ -189,9 +222,20 @@ prep\_obj=\operatorname{count}{\left(\mathrm{dep}=\text{"pobj"}\right)}
   \begin{equation}
   \label{eq:15}
   \begin{split}
-prep\_obj=\operatorname{count}{\left(\mathrm{dep}=\text{"prep"}\right)}
+\text{prep\_usage}=\operatorname{count}{\left(\mathrm{dep}=\text{"prep"}\right)}
   \end{split}
   \end{equation}
+
+  \item Normalisasi Relasi Sintaktis per 100 Kata
+  
+  Karena jumlah kemunculan mentah relasi ketergantungan cenderung meningkat seiring panjang teks, pada pengembangan fitur versi kedua setiap fitur sintaktis di atas (\texttt{adj\_modifier}, \texttt{direct\_obj}, \texttt{conj\_usage}, \texttt{prep\_obj}, dan \texttt{prep\_usage}) turut dinormalisasi terhadap jumlah kata dalam jendela analisis (maksimal 5.000 karakter pertama) per 100 kata.
+  \begin{equation}
+  \label{eq:sintaktis_per100}
+  \begin{split}
+\text{dep\_per100}=\frac{\operatorname{count}\left(\mathrm{dep}\right)}{\max\left(N_{\text{jendela}},\, 1\right)}\times 100
+  \end{split}
+  \end{equation}
+  dengan $N_{\text{jendela}}$ menyatakan jumlah kata pada jendela teks yang dianalisis oleh spaCy.
   
 \end{enumerate}
 
@@ -206,7 +250,7 @@ Lapisan leksikal mengukur karakteristik kosakata dan kompleksitas kata yang digu
   \begin{equation}
   \label{eq:16}
   \begin{split}
-difficult\_ratio=\frac{\text{count}\left(MD\right)}{N}
+\text{difficult\_ratio}=\frac{\text{count}\left(\text{difficult\_words}\right)}{N}
   \end{split}
   \end{equation}
 
@@ -216,17 +260,17 @@ difficult\_ratio=\frac{\text{count}\left(MD\right)}{N}
   \begin{equation}
   \label{eq:17}
   \begin{split}
-\mathrm{cf}\_\mathrm{ratio}=\frac{\left|W_{\text{content}}\right|}{\left|W_{\text{function}}\right|}
+\text{cf\_ratio}=\frac{\left|W_{\text{content}}\right|}{\left|W_{\text{function}}\right|}
   \end{split}
   \end{equation}
 
   \item Average Word Length
   
-  Average Word Length didefinisikan sebagai total karakter dibagi total kata (AWL = C/N) \cite{Alam2026}. Implementasi menggunakan np.mean([len(w) for w in words]) yang secara matematis.
+  Average Word Length didefinisikan sebagai total karakter dibagi total kata (AWL = C/N) \cite{Alam2026}. Implementasi menggunakan \texttt{np.mean([len(w) for w in words])} yang secara matematis ekuivalen dengan persamaan berikut.
   \begin{equation}
   \label{eq:18}
   \begin{split}
-  \mathrm{AWL}=\frac{C}{N}=\frac{1}{N}\sum \left|w_{i}\right|
+  \mathrm{AWL}=\frac{C}{N}=\frac{1}{N}\sum_{i=1}^{N} \left|w_{i}\right|
   \end{split}
   \end{equation}
 
@@ -236,17 +280,7 @@ difficult\_ratio=\frac{\text{count}\left(MD\right)}{N}
   \begin{equation}
   \label{eq:19}
   \begin{split}
-  \mathrm{cf}\_\mathrm{ratio}=\frac{\left|V\right|}{N}
-  \end{split}
-  \end{equation}
-
-  \item Contaction
-  
-  Kontraksi seperti don’t, it’s, dan I’ve merupakan penanda informalitas dalam tulisan. Penulis manusia secara alami menggunakan kontraksi dalam ekspresi sehari-hari, sedangkan teks yang dihasilkan AI cenderung menggunakan bentuk formal penuh seperti do not dan it is \cite{Analysis}. Fitur ini dihitung dengan mendeteksi token kontraksi hasil tokenisasi NLTK maupun bentuk kontraksi tanpa apostrof.
-  \begin{equation}
-  \label{eq:20}
-  \begin{split}
-  \text{contraction\_count} = \sum_{t \in \text{tokens}} \mathbf{1}\left[t \in T_{\text{apos}}\right] + \sum_{w \in \text{words}} \mathbf{1}\left[w \in T_{\text{nonapos}}\right]
+  \mathrm{TTR}=\frac{\left|V\right|}{N}
   \end{split}
   \end{equation}
   
@@ -254,7 +288,7 @@ difficult\_ratio=\frac{\text{count}\left(MD\right)}{N}
 
 \subsection{Lapisan Readability}
 
-Lapisan keterbacaan mengukur kompleksitas linguistik teks secara keseluruhan melalui tiga fitur yang berfokus pada panjang kalimat, kemudahan baca, dan keragaman kosakata. Ketiga fitur ini memiliki rumus yang dideskripsikan secara eksplisit dalam literatur stilometri untuk deteksi teks AI \cite{Analysis}\cite{Tschuggnall2015}.
+Lapisan keterbacaan mengukur kompleksitas linguistik teks secara keseluruhan melalui empat fitur yang berfokus pada panjang kalimat, kemudahan baca, keragaman kosakata, dan kompleksitas kata. Keempat fitur ini memiliki rumus yang dideskripsikan secara eksplisit dalam literatur stilometri untuk deteksi teks AI \cite{Analysis}\cite{Tschuggnall2015}.
 
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item Average Sentence Length
@@ -263,7 +297,7 @@ Lapisan keterbacaan mengukur kompleksitas linguistik teks secara keseluruhan mel
   \begin{equation}
   \label{eq:21}
   \begin{split}
-  \mathrm{avg}\_\mathrm{sent}\_\mathrm{len}=\frac{\text{total\ kata}}{\text{jumlah\ kalimat}}
+  \mathrm{avg}\_\mathrm{sent}\_\mathrm{len}=\frac{\text{total kata}}{\text{jumlah kalimat}}
   \end{split}
   \end{equation}
 
@@ -273,7 +307,7 @@ Lapisan keterbacaan mengukur kompleksitas linguistik teks secara keseluruhan mel
   \begin{equation}
   \label{eq:22}
   \begin{split}
-  \text{Flesch=206.835-1.015}\frac{\text{total\ kata}}{\text{total\ kalimat}}\text{-84.6\ }\frac{\text{total\ suku\ kata}}{\text{total\ kata}}
+  \text{Flesch}=206.835-1.015\times\frac{\text{total kata}}{\text{total kalimat}}-84.6\times\frac{\text{total suku kata}}{\text{total kata}}
   \end{split}
   \end{equation}
 
@@ -287,17 +321,132 @@ Lapisan keterbacaan mengukur kompleksitas linguistik teks secara keseluruhan mel
   \end{split}
   \end{equation}
 
-  \item Gunning fog
+  \item Gunning Fog Index
   
   Gunning Fog Index mengukur tingkat kesulitan membaca teks berdasarkan panjang kalimat dan proporsi kata kompleks (tiga suku kata atau lebih). Berbeda dengan Flesch Reading Ease yang menggunakan total suku kata, Gunning Fog secara spesifik menekankan pada kata-kata panjang sebagai indikator kompleksitas \cite{Analysis}. Teks AI cenderung menggunakan kata-kata panjang dan akademik sehingga menghasilkan nilai Gunning Fog yang lebih tinggi dibandingkan tulisan manusia.
   \begin{equation}
   \label{eq:24}
   \begin{split}
-  \text{Gunning\ Fog=0.4×}\left(\frac{\left|\text{words}\right|}{\left|\text{sentences}\right|}\text{+100×}\frac{\left|\text{complex\_words}\right|}{\left|\text{words}\right|}\right)
+  \text{Gunning Fog}=0.4\times\left(\frac{\left|\text{words}\right|}{\left|\text{sentences}\right|}+100\times\frac{\left|\text{complex\_words}\right|}{\left|\text{words}\right|}\right)
   \end{split}
   \end{equation}
 
 \end{enumerate}
+
+\subsection{Lapisan Ketidaksempurnaan Manusia}
+
+Lapisan ketidaksempurnaan manusia (\textit{human imperfection}) menangkap kebiasaan alami tulisan manusia yang jarang muncul pada teks AI, terdiri atas enam fitur berikut \cite{Chen2026} \cite{Guo2022}.
+
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item Typo Rate
+
+  Proporsi kata yang tidak terdaftar di kamus bahasa Inggris. Penulis manusia cenderung lebih sering melakukan kesalahan ketik (\textit{typo}), sedangkan teks AI hampir tidak pernah \cite{Guo2022}.
+  \begin{equation}
+  \label{eq:typo_rate}
+  \begin{split}
+  \text{typo\_rate}=\frac{\left|\left\{w\in \operatorname{set}\left(W_{>1}\right)\mid w\notin D\right\}\right|}{\left|W_{>1}\right|}
+  \end{split}
+  \end{equation}
+
+  \item Sentence Length Standard Deviation
+
+  Standar deviasi panjang kalimat dalam satuan kata. Panjang kalimat tulisan manusia cenderung bervariasi, sedangkan kalimat buatan AI lebih seragam \cite{Chen2026}.
+  \begin{equation}
+  \label{eq:sent_len_std}
+  \begin{split}
+  \text{sent\_len\_std}=\sqrt{\frac{1}{M}\sum_{i=1}^{M}\left(L_{i}-\bar{L}\right)^{2}}
+  \end{split}
+  \end{equation}
+
+  \item Bigram Repetition Rate
+
+  Proporsi pengulangan pasangan dua kata berurutan (\textit{bigram}) yang sama dalam teks. Teks AI cenderung lebih sering mengulang frasa klise yang sama \cite{Guo2022}.
+  \begin{equation}
+  \label{eq:bigram_rep_rate}
+  \begin{split}
+  \text{bigram\_rep\_rate}=\frac{\sum_{b\in U,\; \mathrm{freq}\left(b\right)>1}\left(\mathrm{freq}\left(b\right)-1\right)}{\left|B\right|}
+  \end{split}
+  \end{equation}
+
+  \item Windowed Type-Token Ratio
+
+  Variasi kosakata pada 100 kata pertama ($W_{100}$). Karena nilai TTR biasa cenderung turun pada teks yang semakin panjang, perhitungan dibatasi pada jendela 100 kata agar perbandingan lebih adil \cite{Guo2022}.
+  \begin{equation}
+  \label{eq:windowed_ttr}
+  \begin{split}
+  \text{windowed\_ttr}=\frac{\left|\operatorname{set}\left(W_{100}\right)\right|}{\left|W_{100}\right|}
+  \end{split}
+  \end{equation}
+
+  \item Contraction Count
+
+  Jumlah penggunaan bentuk kontraksi bahasa Inggris (seperti \textit{don't}, \textit{it's}, \textit{can't}). Penulis manusia lebih sering memakai kontraksi dibandingkan AI \cite{Guo2022}.
+  \begin{equation}
+  \label{eq:contraction_count}
+  \begin{split}
+  \text{contraction\_count}=\left|K\right|
+  \end{split}
+  \end{equation}
+
+  \item Contraction Ratio per 100 Words
+
+  Jumlah kontraksi per 100 kata agar perbandingan tetap adil antara teks panjang dan teks pendek \cite{Guo2022}.
+  \begin{equation}
+  \label{eq:contraction_ratio}
+  \begin{split}
+  \text{contraction\_ratio\_per100}=\frac{\text{contraction\_count}}{\max\left(N,\, 1\right)}\times 100
+  \end{split}
+  \end{equation}
+
+\end{enumerate}
+
+\subsection{TF-IDF Kata (Word N-grams)}
+
+TF-IDF kata adalah metode pembobotan yang menilai seberapa penting suatu kata atau frasa (satu hingga dua kata berurutan) dalam sebuah teks dibandingkan dengan teks lainnya. Kata yang sering muncul pada satu teks tetapi jarang muncul pada teks lain akan mendapat bobot tinggi. Dengan cara ini, model dapat mengenali kata atau frasa yang khas dipakai tulisan AI, seperti \textit{additionally} dan \textit{moreover}.
+
+\subsection{TF-IDF Karakter (Character N-grams)}
+
+TF-IDF karakter memecah teks menjadi potongan kecil berupa 3 sampai 5 huruf berurutan. Karena yang dibaca adalah potongan huruf, bukan kata utuh, metode ini mampu mengenali kesalahan ketik (\textit{typo}), tanda baca tidak baku, dan bentuk kata yang tidak biasa, yang sering muncul pada tulisan manusia.
+
+
+% \subsection{Analisis Stilometri Ringan (StilometriCepat)}
+
+% Sebagai penyempurnaan dari ekstraksi stilometri berbasis \textit{dependency parser} yang relatif berat secara komputasi, model versi terbaru menggunakan modul \texttt{StilometriCepat} yang mengekstrak 18 fitur gaya penulisan secara ringan berbasis ekspresi reguler. Sebelum ekstraksi dilakukan, teks terlebih dahulu melalui tahap normalisasi spasi (\texttt{RapikanSpasi}) untuk menyamakan karakter baris baru, tab, dan spasi ganda menjadi satu spasi tunggal agar model menilai isi tulisan, bukan format paragraf.
+
+% Dengan $N = \max(|W|, 1)$ menyatakan total kata, $|H| = \max(\text{jumlah huruf alfabet}, 1)$ menyatakan total huruf, $M = \max(|S|, 1)$ menyatakan total kalimat, dan $V$ menyatakan himpunan kata unik (huruf kecil), ke-18 fitur stilometri ringan tersebut meliputi:
+% \begin{enumerate}[label=\arabic*., leftmargin=*]
+%   \item \textbf{Statistik Panjang Kata dan Kalimat}: jumlah kata ($|W|$), rata-rata panjang kata ($\bar{l}_{w}$), standar deviasi panjang kata ($\sigma_{w}$), rata-rata panjang kalimat ($\bar{l}_{s}$), standar deviasi panjang kalimat ($\sigma_{s}$), serta \textit{burstiness} kalimat yang mengukur variasi relatif panjang kalimat:
+%   \begin{equation}
+%   \label{eq:burstiness_kalimat}
+%   \begin{split}
+%   \text{burstiness\_kalimat}=\frac{\sigma_{s}}{\bar{l}_{s}+10^{-6}}
+%   \end{split}
+%   \end{equation}
+
+%   \item \textbf{Keragaman Kosakata}: Type-Token Ratio ($\text{ttr} = |V|/N$) dan \textit{hapax legomenon rate} terhadap total kata ($\text{hapax\_rate} = |\{w \in V \mid \mathrm{freq}(w) = 1\}|/N$).
+
+%   \item \textbf{Rasio Tanda Baca dan Karakter}: rasio koma ($\text{count}(\text{","})/N$), tanda tanya ($\text{count}(\text{"?"})/N$), tanda seru ($\text{count}(\text{"!"})/N$), tanda kutip ($(\text{count}(\texttt{"}) + \text{count}(\text{\textquotedblleft}))/N$), rasio huruf kapital ($\text{count}(\text{huruf kapital})/|H|$), dan rasio angka ($\text{count}(\text{digit})/|H|$).
+
+%   \item \textbf{Penanda Gaya Penulisan Manusia dan AI}: rasio kata ganti orang pertama (\texttt{rasio\_pronoun\_1} untuk kata \textit{i, me, my, mine, we, us, our, ours} terhadap $N$), rasio kata transisi akademik khas AI (\texttt{rasio\_kata\_transisi} untuk 20 kata seperti \textit{additionally, furthermore, moreover, however, overall, ultimately, consequently, therefore, thus, crucial, essential} terhadap $N$), rasio kontraksi (\texttt{rasio\_kontraksi} berupa proporsi kata yang mengandung tanda apostrof terhadap $N$), serta rasio kalimat yang diawali huruf kecil (\texttt{rasio\_awal\_kalimat\_kecil} terhadap $M$).
+% \end{enumerate}
+
+% Seluruh 18 fitur stilometri tersebut distandardisasi menggunakan \texttt{StandardScaler} dengan transformasi $z$-score:
+% \begin{equation}
+% \label{eq:standard_scaler}
+% \begin{split}
+% z=\frac{x - \mu}{\sigma}
+% \end{split}
+% \end{equation}
+% kemudian digabungkan secara paralel bersama fitur TF-IDF kata dan TF-IDF karakter menggunakan \texttt{FeatureUnion} menjadi satu vektor fitur gabungan.
+
+\subsection{Perplexity}
+
+\textit{Perplexity} menunjukkan seberapa mudah kata berikutnya dalam sebuah teks ditebak oleh model bahasa GPT-2. Tulisan AI umumnya sangat mudah ditebak sehingga nilai \textit{perplexity}-nya rendah, sedangkan tulisan manusia lebih tidak terduga dan lebih bervariasi.
+
+\subsection{Penambahan Data Variatif (NLTK Corpus)}
+
+Dataset DAIGT sebagian besar berisi esai sekolah, sehingga model sering salah mengira tulisan manusia bergenre lain, seperti berita atau cerita, sebagai tulisan AI. Untuk mengatasinya, ditambahkan sekitar 12.000 teks manusia dari korpus NLTK (Brown, Reuters, Gutenberg, dll.) yang ditulis sebelum ChatGPT ada, agar model lebih mengenali tulisan manusia secara umum.
+
 
 \subsection{Random Forest}
 
